@@ -1,0 +1,11 @@
+# Node.js dependency folders
+# These can be thousands of small files and should be reinstalled, not stored.
+node_modules/
+
+# Environment file
+# This file contains your secret email password and must NOT be on GitHub.
+.env
+
+# macOS system file
+# This is an invisible file that Mac creates, it's not needed in the repo.
+.DS_Store

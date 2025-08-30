@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --neon-yellow: #F7DF1E;
+    --dark-bg: #0a0a0a;
+    --card-bg: #1A1A1A;
+    --grid-color: rgba(247, 223, 30, 0.05);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark-bg);
+    color: #EAEAEA;
+    background-image: 
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+    background-size: 50px 50px;
+    overflow-x: hidden;
+}
+
+.font-serif { 
+    font-family: 'Playfair Display', serif; 
+}
+
+.page-home .nav-link[href="index.html"],
+.page-team .nav-link[href="team.html"],
+.page-projects .nav-link[href="projects.html"],
+.page-events .nav-link[href="events.html"],
+.page-contact .nav-link[href="contact.html"] {
+    color: var(--neon-yellow);
+    font-weight: 600;
+}
+
+.hero-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #d1d1d1;
+    text-shadow: 1px 1px 0 #333, 2px 2px 0 #333, 3px 3px 0 #333, 4px 4px 0 #333, 5px 5px 10px rgba(0,0,0,0.5);
+}
+.hero-title .lightbulb {
+    color: var(--neon-yellow);
+    text-shadow: 0 0 10px var(--neon-yellow), 0 0 20px var(--neon-yellow);
+}
+.hero-title .gear { color: #999; }
+
+.text-glow {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--neon-yellow);
+    text-shadow: 0 0 8px var(--neon-yellow);
+}
+.card-glow:hover {
+    border-color: var(--neon-yellow);
+    box-shadow: 0 0 15px rgba(247, 223, 30, 0.3);
+}
+.btn-glow:hover {
+    box-shadow: 0 0 5px var(--neon-yellow), 0 0 15px var(--neon-yellow), 0 0 25px var(--neon-yellow);
+}
+
+.particle-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.particle { position: absolute; background: var(--neon-yellow); border-radius: 50%; opacity: 0.6; animation: float 25s infinite linear; }
+@keyframes float { 0% { transform: translateY(0); } 100% { transform: translateY(-100vh); } }
+
+.fade-in-section { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.fade-in-section.is-visible { opacity: 1; transform: translateY(0); }
+
+.nav-scrolled { background-color: rgba(10, 10, 10, 0.8); backdrop-filter: blur(10px); }
+
+.spotlight-container { position: relative; display: flex; justify-content: center; align-items: flex-end; width: 300px; height: 300px; }
+.spotlight-container::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 400px; height: 400px; background: radial-gradient(circle, rgba(247, 223, 30, 0.25) 0%, rgba(247, 223, 30, 0) 60%); pointer-events: none; }
+.robot-container { position: relative; transition: transform 0.3s ease; z-index: 1; }
+.robot-base { width: 150px; height: 120px; background: linear-gradient(to top, #1a1a1a, #2a2a2a); border: 1px solid #444; transform: perspective(150px) rotateX(15deg); box-shadow: 0 20px 30px rgba(0,0,0,0.5); }
+.robot-head {
+    width: 120px; height: 70px; background: linear-gradient(to top, #333, #555); border: 1px solid #666; border-radius: 10px; position: absolute; bottom: 100px; left: 15px; display: flex; align-items: center; justify-content: center; gap: 20px; transition: transform 0.3s ease;
+    animation: headBob 6s ease-in-out infinite;
+}
+@keyframes headBob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(1deg); } }
+.robot-eye { width: 15px; height: 15px; background: #fff; border-radius: 50%; box-shadow: 0 0 10px #fff, 0 0 15px #fff; animation: blink 4s infinite ease-in-out; }
+.robot-container:hover .robot-head { animation-play-state: paused; transform: translateY(-8px) rotate(-3deg); }
+@keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+
+.team-tab { background-color: transparent; border-bottom: 2px solid transparent; transition: all 0.3s ease; white-space: nowrap; }
+.team-tab.active { color: var(--neon-yellow); background-color: rgba(247, 223, 30, 0.1); border-bottom-color: var(--neon-yellow); }
+.team-content { display: none; }
+.team-content.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-in-out; }
+.faq-item.active .faq-answer { max-height: 200px; }
+.faq-item .faq-icon { transition: transform 0.3s ease; }
+.faq-item.active .faq-icon { transform: rotate(45deg); }
+
+.modal { background-color: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); }

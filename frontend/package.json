@@ -1,0 +1,11 @@
+{
+  "name": "prodinno-website-frontend",
+  "version": "1.0.0",
+  "description": "The official frontend for the ProDInno club website.",
+  "scripts": {
+    "build": "tailwindcss -i ./css/style.css -o ./css/output.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.4"
+  }
+}
